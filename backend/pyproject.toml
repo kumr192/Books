@@ -1,0 +1,36 @@
+[project]
+name = "clearcast-backend"
+version = "0.1.0"
+description = "ClearCast: M4A -> transcript + 5th-grade simplification"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "openai>=1.54",
+    "anthropic>=0.39",
+    "rq>=1.16",
+    "redis>=5.2",
+    "pydub>=0.25.1",
+    "textstat>=0.7.4",
+    "weasyprint>=63.0",
+    "jinja2>=3.1",
+    "python-magic>=0.4.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
